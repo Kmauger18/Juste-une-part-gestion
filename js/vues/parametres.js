@@ -30,6 +30,22 @@ export default {
             ${interrupteur({ id: 'pa-ouvertes', label: 'Commandes ouvertes sur le site', coche: p.commandesOuvertes !== false, aide: 'Désactivez pendant les vacances ou quand le carnet est plein.' })}
             <div id="bloc-fermeture" class="${p.commandesOuvertes !== false ? 'hidden' : ''} mt-2">${champ({ id: 'pa-messageFermeture', label: 'Message affiché aux clients', valeur: p.messageFermeture })}</div>
           </div>
+          <details class="border-t border-brand-100 pt-3 group" ${p.siret && p.adresseLegale ? '' : 'open'}>
+            <summary class="cursor-pointer font-semibold text-brand-900 flex items-center justify-between">Informations légales (mentions légales et CGV) <i class="fa-solid fa-chevron-down text-xs group-open:rotate-180 transition-transform"></i></summary>
+            <p class="text-xs text-brand-600 mt-2">Obligatoires pour vendre : elles s'affichent dans les pages « Mentions légales » et « Conditions générales de vente » du site. Laisser vide masque la ligne.</p>
+            <div class="mt-3 space-y-3">
+              <div class="grid sm:grid-cols-2 gap-3">
+                ${champ({ id: 'pa-nomLegal', label: 'Nom et prénom', valeur: p.nomLegal || 'Élodie Mauger' })}
+                ${champ({ id: 'pa-statut', label: 'Statut', valeur: p.statut, attrs: 'placeholder="ex. Entrepreneur individuel (micro-entreprise)"' })}
+              </div>
+              ${champ({ id: 'pa-adresseLegale', label: 'Adresse de l\'activité', valeur: p.adresseLegale })}
+              <div class="grid sm:grid-cols-2 gap-3">
+                ${champ({ id: 'pa-siret', label: 'SIRET', valeur: p.siret, attrs: 'inputmode="numeric" placeholder="14 chiffres"' })}
+                ${champ({ id: 'pa-mentionTva', label: 'Mention TVA', valeur: p.mentionTva, attrs: 'placeholder="ex. TVA non applicable, art. 293 B du CGI"' })}
+              </div>
+              ${champ({ id: 'pa-mediateur', label: 'Médiateur de la consommation (nom et site)', valeur: p.mediateur })}
+            </div>
+          </details>
           <button type="submit" class="${BTN.principal} w-full">Enregistrer les infos</button>
         </form>
 
@@ -69,7 +85,8 @@ export default {
       const v = id => $('#pa-' + id, el).value.trim();
       try { await enregistrer('parametres', 'infos', {
         telephone: v('telephone'), email: v('email'), adresse: v('adresse'), horairesSemaine: v('horairesSemaine'), horairesDimanche: v('horairesDimanche'),
-        creneaux: v('creneaux'), commandesOuvertes: $('#pa-ouvertes', el).checked, messageFermeture: v('messageFermeture')
+        creneaux: v('creneaux'), commandesOuvertes: $('#pa-ouvertes', el).checked, messageFermeture: v('messageFermeture'),
+        nomLegal: v('nomLegal'), statut: v('statut'), adresseLegale: v('adresseLegale'), siret: v('siret'), mentionTva: v('mentionTva'), mediateur: v('mediateur')
       });
       brouillon.terminer(); toast('Infos enregistrées, le site est à jour'); } catch (err) { toast(messageErreur(err), 'erreur'); }
     };
